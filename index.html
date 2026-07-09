@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#00f3ff">
+    <meta name="description" content="Vijay VS - Computer Science Engineer Portfolio">
+    <title>Vijay VS | Futuristic Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-ring">
+            <div class="loader-core"></div>
+        </div>
+        <div class="loading-text">INITIALIZING<span class="dots">...</span></div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-outer" id="cursorOuter"></div>
+    <div class="cursor-inner" id="cursorInner"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Animated Background -->
+    <div class="bg-container">
+        <div class="bg-grid"></div>
+        <div class="bg-particles" id="bgParticles"></div>
+        <div class="bg-glow"></div>
+        <div class="bg-noise"></div>
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="theme-panel" id="themePanel">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle themes">
+            <i class="fas fa-palette"></i>
+        </button>
+        <div class="theme-options" id="themeOptions">
+            <button type="button" class="theme-btn active" data-theme="cyan" data-name="CYBER" style="--btn-color: #00f3ff;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="purple" data-name="VOID" style="--btn-color: #bc13fe;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="green" data-name="MATRIX" style="--btn-color: #0aff0a;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="orange" data-name="SOLAR" style="--btn-color: #ff6b00;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="pink" data-name="CRIMSON" style="--btn-color: #ff0055;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="gold" data-name="LUXE" style="--btn-color: #ffd700;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="ice" data-name="FROST" style="--btn-color: #00d4ff;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="red" data-name="BLOOD" style="--btn-color: #ff1a1a;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="aurora" data-name="NORTHERN" style="--btn-color: #39ff14;">
+                <span class="theme-glow"></span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="midnight" data-name="DEEP" style="--btn-color: #6366f1;">
+                <span class="theme-glow"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav" id="navbar">
+        <div class="nav-brand" data-aos="fade-down">
+            <div class="brand-icon">
+                <span class="brand-text">VJ</span>
+                <div class="brand-ring"></div>
+            </div>
+        </div>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link active" data-aos="fade-down" data-aos-delay="100">
+                <span class="link-num">01</span>
+                <span class="link-text">Home</span>
+                <span class="link-hover"></span>
+            </a>
+            <a href="#about" class="nav-link" data-aos="fade-down" data-aos-delay="200">
+                <span class="link-num">02</span>
+                <span class="link-text">About</span>
+                <span class="link-hover"></span>
+            </a>
+            <a href="#skills" class="nav-link" data-aos="fade-down" data-aos-delay="300">
+                <span class="link-num">03</span>
+                <span class="link-text">Skills</span>
+                <span class="link-hover"></span>
+            </a>
+            <a href="#projects" class="nav-link" data-aos="fade-down" data-aos-delay="400">
+                <span class="link-num">04</span>
+                <span class="link-text">Projects</span>
+                <span class="link-hover"></span>
+            </a>
+            <a href="#contact" class="nav-link" data-aos="fade-down" data-aos-delay="500">
+                <span class="link-num">05</span>
+                <span class="link-text">Contact</span>
+                <span class="link-hover"></span>
+            </a>
+        </div>
+        
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="hero-tag">
+                        <span class="tag-line"></span>
+                        <span>Computer Science Engineer</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        <span class="title-line" data-text="VIJAY">VIJAY</span>
+                        <span class="title-line glitch" data-text="VS">VS</span>
+                    </h1>
+                    
+                    <div class="hero-typing">
+                        <span id="typingText"></span>
+                        <span class="typing-cursor">|</span>
+                    </div>
+                    
+                    <p class="hero-desc" data-aos="fade-up" data-aos-delay="300">
+                        Building the future with code, innovation, and cutting-edge technology. 
+                        Specialized in full-stack development, AI integration, and IoT solutions.
+                    </p>
+                    
+                    <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <div class="stat-value" data-count="8.59">0</div>
+                            <div class="stat-label">CGPA</div>
+                        </div>
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon"><i class="fas fa-code"></i></div>
+                            <div class="stat-value" data-count="5">0</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-card glass-morphism">
+                            <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                            <div class="stat-value" data-count="3">0</div>
+                            <div class="stat-label">Awards</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions" data-aos="fade-up" data-aos-delay="500">
+                        <a href="#projects" class="btn btn-primary btn-glow">
+                            <span class="btn-text">View Projects</span>
+                            <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                            <span class="btn-particles"></span>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <span class="btn-text">Contact Me</span>
+                            <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="visual-container">
+                        <div class="visual-ring ring-1"></div>
+                        <div class="visual-ring ring-2"></div>
+                        <div class="visual-ring ring-3"></div>
+                        <div class="visual-core glass-morphism">
+                            <img src="profile.jpg" alt="Vijay VS" class="profile-img">
+                            <div class="scan-line"></div>
+                            <div class="corner-decor tl"></div>
+                            <div class="corner-decor tr"></div>
+                            <div class="corner-decor bl"></div>
+                            <div class="corner-decor br"></div>
+                        </div>
+                        <div class="floating-badges">
+                            <div class="badge" style="--delay: 0s;"><i class="fab fa-python"></i></div>
+                            <div class="badge" style="--delay: 0.5s;"><i class="fab fa-js"></i></div>
+                            <div class="badge" style="--delay: 1s;"><i class="fab fa-node"></i></div>
+                            <div class="badge" style="--delay: 1.5s;"><i class="fas fa-database"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span class="scroll-text">Scroll to explore</span>
+        </div>
+        
+        <div class="hero-particles" id="heroParticles"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">01 // Profile</span>
+            <h2 class="section-title">About <span class="highlight">Me</span></h2>
+            <div class="title-line-decor"></div>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card glass-morphism tilt-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="card-icon pulse-icon">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3>Identity</h3>
+                    <p>Motivated Computer Science Engineering student with a strong foundation in programming, web development, and software engineering. Passionate about building innovative solutions.</p>
+                    <div class="data-list">
+                        <div class="data-item">
+                            <span class="data-label">Name</span>
+                            <span class="data-value">Vijay VS</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Location</span>
+                            <span class="data-value">Chennai, TN</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Status</span>
+                            <span class="data-value status-active">
+                                <span class="status-pulse"></span>
+                                Available
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-card glass-morphism tilt-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="card-icon pulse-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content glass-morphism-sm">
+                                <h4>B.E CSE (Pursuing)</h4>
+                                <p>Jaya Sakthi Engineering College</p>
+                                <span class="timeline-meta">2022-2026 • CGPA: 8.59</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content glass-morphism-sm">
+                                <h4>Higher Secondary</h4>
+                                <p>P.A.K Palanisamy HSS</p>
+                                <span class="timeline-meta">2021-2022 • 67%</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content glass-morphism-sm">
+                                <h4>Secondary School</h4>
+                                <p>St Mary's Matric HSS</p>
+                                <span class="timeline-meta">2019-2020 • 64%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-card glass-morphism tilt-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="card-icon pulse-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Experience</h3>
+                    <div class="exp-list">
+                        <div class="exp-item glass-morphism-sm">
+                            <div class="exp-header">
+                                <h4>Think Bright ED Tech</h4>
+                                <span class="exp-date">Jun - Jul 2024</span>
+                            </div>
+                            <p>Web Development Intern - Built responsive sites using MERN stack</p>
+                            <div class="exp-tags">
+                                <span>HTML</span><span>CSS</span><span>JS</span><span>Node</span><span>MongoDB</span>
+                            </div>
+                        </div>
+                        <div class="exp-item glass-morphism-sm">
+                            <div class="exp-header">
+                                <h4>Robotics & AI Workshop</h4>
+                                <span class="exp-date">Sep 2024</span>
+                            </div>
+                            <p>Hands-on training in ML, Computer Vision, and IoT applications</p>
+                            <div class="exp-tags">
+                                <span>Python</span><span>AI</span><span>IoT</span><span>Arduino</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">02 // Capabilities</span>
+            <h2 class="section-title">Technical <span class="highlight">Skills</span></h2>
+            <div class="title-line-decor"></div>
+        </div>
+        
+        <div class="skills-layout">
+            <div class="skills-main">
+                <div class="skill-category glass-morphism" data-aos="fade-up">
+                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <div class="skill-list">
+                        <div class="skill-item" data-skill="Python" data-level="85">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-python"></i> Python</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Java" data-level="80">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-java"></i> Java</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="C" data-level="75">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-copyright"></i> C Language</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category glass-morphism" data-aos="fade-up" data-aos-delay="100">
+                    <h3><i class="fas fa-globe"></i> Web Development</h3>
+                    <div class="skill-list">
+                        <div class="skill-item" data-skill="HTML" data-level="90">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-html5"></i> HTML5/CSS3</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="JavaScript" data-level="85">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-js"></i> JavaScript</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="Node" data-level="80">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-node"></i> Node.js/Express</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item" data-skill="MongoDB" data-level="75">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-database"></i> MongoDB</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress"></div>
+                                <div class="skill-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skills-side">
+                <div class="tech-grid glass-morphism" data-aos="fade-up" data-aos-delay="200">
+                    <h3><i class="fas fa-tools"></i> Tools & Tech</h3>
+                    <div class="tech-items">
+                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="0">
+                            <i class="fab fa-aws"></i>
+                            <span>AWS</span>
+                        </div>
+                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="50">
+                            <i class="fab fa-unity"></i>
+                            <span>Unity</span>
+                        </div>
+                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="100">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </div>
+                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="150">
+                            <i class="fas fa-robot"></i>
+                            <span>Arduino</span>
+                        </div>
+                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="200">
+                            <i class="fas fa-brain"></i>
+                            <span>AI/ML</span>
+                        </div>
+                        <div class="tech-item" data-aos="zoom-in" data-aos-delay="250">
+                            <i class="fas fa-network-wired"></i>
+                            <span>IoT</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="soft-skills glass-morphism" data-aos="fade-up" data-aos-delay="300">
+                    <h3><i class="fas fa-bolt"></i> Power Skills</h3>
+                    <div class="power-grid">
+                        <div class="power-item">
+                            <svg class="power-ring" viewBox="0 0 100 100">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:var(--primary)" />
+                                        <stop offset="100%" style="stop-color:var(--accent)" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="power-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="power-progress" cx="50" cy="50" r="45" data-percent="90"></circle>
+                            </svg>
+                            <span class="power-label">Communication</span>
+                        </div>
+                        <div class="power-item">
+                            <svg class="power-ring" viewBox="0 0 100 100">
+                                <circle class="power-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="power-progress" cx="50" cy="50" r="45" data-percent="85"></circle>
+                            </svg>
+                            <span class="power-label">Teamwork</span>
+                        </div>
+                        <div class="power-item">
+                            <svg class="power-ring" viewBox="0 0 100 100">
+                                <circle class="power-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="power-progress" cx="50" cy="50" r="45" data-percent="88"></circle>
+                            </svg>
+                            <span class="power-label">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">03 // Portfolio</span>
+            <h2 class="section-title">Featured <span class="highlight">Projects</span></h2>
+            <div class="title-line-decor"></div>
+        </div>
+        
+        <div class="projects-grid">
+            <article class="project-card glass-morphism holographic" data-aos="fade-up" data-aos-delay="0">
+                <div class="project-visual">
+                    <div class="project-icon-wrap">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <button type="button" class="action-btn" title="View Code"><i class="fab fa-github"></i></button>
+                            <button type="button" class="action-btn" title="Live Demo"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="hologram-effect"></div>
+                </div>
+                <div class="project-content">
+                    <h3>IoT Home Automation</h3>
+                    <p>Smart home control system using Arduino with sensor integration, automation capabilities, and real-time monitoring.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">Sensors</span>
+                        <span class="tech-tag">C++</span>
+                    </div>
+                </div>
+                <div class="card-shine"></div>
+            </article>
+            
+            <article class="project-card glass-morphism holographic" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-visual">
+                    <div class="project-icon-wrap">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <button type="button" class="action-btn" title="View Code"><i class="fab fa-github"></i></button>
+                            <button type="button" class="action-btn" title="Live Demo"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="hologram-effect"></div>
+                </div>
+                <div class="project-content">
+                    <h3>AI Chatbot Assistant</h3>
+                    <p>Voice-enabled AI assistant built with Unity featuring natural language processing and interactive responses.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Unity</span>
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">AI</span>
+                        <span class="tech-tag">Voice</span>
+                    </div>
+                </div>
+                <div class="card-shine"></div>
+            </article>
+            
+            <article class="project-card glass-morphism holographic" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-visual">
+                    <div class="project-icon-wrap">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="project-overlay">
+                        <div class="project-actions">
+                            <button type="button" class="action-btn" title="View Code"><i class="fab fa-github"></i></button>
+                            <button type="button" class="action-btn" title="Live Demo"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="hologram-effect"></div>
+                </div>
+                <div class="project-content">
+                    <h3>Hackathon Project</h3>
+                    <p>Innovative solution developed during competitive hackathon with real-world applications and team collaboration.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Web Dev</span>
+                        <span class="tech-tag">Innovation</span>
+                        <span class="tech-tag">Team</span>
+                        <span class="tech-tag">Agile</span>
+                    </div>
+                </div>
+                <div class="card-shine"></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">04 // Milestones</span>
+            <h2 class="section-title">Achievements <span class="highlight">Unlocked</span></h2>
+            <div class="title-line-decor"></div>
+        </div>
+        
+        <div class="achievements-grid">
+            <div class="achievement-card glass-morphism" data-aos="flip-left" data-aos-delay="0">
+                <div class="achievement-glow"></div>
+                <div class="achievement-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Cash Prize Winner</h3>
+                <p>Jaya Sakthi Engineering College</p>
+                <div class="achievement-meta">3rd, 4th & 5th Semester</div>
+            </div>
+            
+            <div class="achievement-card glass-morphism" data-aos="flip-left" data-aos-delay="100">
+                <div class="achievement-glow"></div>
+                <div class="achievement-icon">
+                    <i class="fab fa-aws"></i>
+                </div>
+                <h3>AWS Certified</h3>
+                <p>Amazon Web Services</p>
+                <div class="achievement-meta">Cloud Computing</div>
+            </div>
+            
+            <div class="achievement-card glass-morphism" data-aos="flip-left" data-aos-delay="200">
+                <div class="achievement-glow"></div>
+                <div class="achievement-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h3>IBM Skills Build</h3>
+                <p>Journey to Cloud</p>
+                <div class="achievement-meta">Cloud Solutions</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-tag">05 // Connect</span>
+            <h2 class="section-title">Initialize <span class="highlight">Contact</span></h2>
+            <div class="title-line-decor"></div>
+        </div>
+        
+        <div class="contact-layout">
+            <div class="contact-info glass-morphism" data-aos="fade-right">
+                <h3>Transmission Details</h3>
+                
+                <div class="info-item">
+                    <div class="info-icon pulse-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Email Channel</span>
+                        <span class="info-value">vijayvs.co@gmail.com</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon pulse-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Comm Link</span>
+                        <span class="info-value">+91 94442 56977</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon pulse-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">Coordinates</span>
+                        <span class="info-value">Chennai, Tamil Nadu</span>
+                    </div>
+                </div>
+                
+                <div class="social-connect">
+                    <a href="#" class="social-link glass-morphism-sm" data-aos="zoom-in" data-aos-delay="0">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link glass-morphism-sm" data-aos="zoom-in" data-aos-delay="50">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link glass-morphism-sm" data-aos="zoom-in" data-aos-delay="100">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link glass-morphism-sm" data-aos="zoom-in" data-aos-delay="150">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <form class="contact-form glass-morphism" data-aos="fade-left" id="contactForm">
+                <h3>Send Transmission</h3>
+                
+                <div class="form-group floating">
+                    <input type="text" id="name" required placeholder=" ">
+                    <label for="name">Your Designation</label>
+                    <span class="input-line"></span>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+                
+                <div class="form-group floating">
+                    <input type="email" id="email" required placeholder=" ">
+                    <label for="email">Email Frequency</label>
+                    <span class="input-line"></span>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+                
+                <div class="form-group floating">
+                    <textarea id="message" required placeholder=" " rows="4"></textarea>
+                    <label for="message">Message Data</label>
+                    <span class="input-line"></span>
+                    <i class="fas fa-comment input-icon"></i>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-glow btn-full">
+                    <span class="btn-text">Transmit Message</span>
+                    <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
+                    <span class="btn-loader"></span>
+                </button>
+                
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer glass-morphism">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">VJ</span>
+                <p>Engineering the Future</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="copyright">&copy; 2026 Vijay VS. All systems operational.</p>
+        </div>
+        <div class="footer-glow"></div>
+    </footer>
+
+    <!-- JARVIS Chatbot -->
+    <div class="jarvis-widget" id="jarvisWidget">
+        <button type="button" class="jarvis-trigger" id="jarvisTrigger" aria-label="Open JARVIS">
+            <div class="trigger-ring"></div>
+            <div class="trigger-core">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="trigger-pulse"></div>
+            <div class="trigger-wave"></div>
+        </button>
+        
+        <div class="jarvis-panel glass-morphism" id="jarvisPanel">
+            <div class="jarvis-header">
+                <div class="jarvis-avatar">
+                    <i class="fas fa-robot"></i>
+                    <div class="avatar-ring"></div>
+                </div>
+                <div class="jarvis-title">
+                    <h4>J.A.R.V.I.S</h4>
+                    <span class="status">
+                        <span class="status-dot"></span>
+                        Online
+                    </span>
+                </div>
+                <button type="button" class="jarvis-minimize" id="jarvisMinimize" aria-label="Minimize">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+            
+            <div class="jarvis-body">
+                <div class="jarvis-messages" id="jarvisMessages">
+                    <div class="message system">
+                        <div class="message-bubble">
+                            <p>👋 Hello! I'm J.A.R.V.I.S, Vijay's AI assistant. I can help you with:</p>
+                            <ul>
+                                <li>About Vijay</li>
+                                <li>Technical Skills</li>
+                                <li>Projects</li>
+                                <li>Contact Info</li>
+                            </ul>
+                        </div>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+                
+                <div class="jarvis-suggestions" id="jarvisSuggestions">
+                    <button type="button" class="suggestion-btn" data-query="Tell me about Vijay">About Vijay</button>
+                    <button type="button" class="suggestion-btn" data-query="What are his skills?">Skills</button>
+                    <button type="button" class="suggestion-btn" data-query="Show projects">Projects</button>
+                    <button type="button" class="suggestion-btn" data-query="Contact details">Contact</button>
+                </div>
+            </div>
+            
+            <div class="jarvis-footer">
+                <div class="input-wrap">
+                    <input type="text" id="jarvisInput" placeholder="Type a message..." autocomplete="off">
+                    <button type="button" id="jarvisSend" aria-label="Send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
